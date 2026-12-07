@@ -1,0 +1,104 @@
+/* La Vid Verdadera — Pastores | diseño editorial */
+.lv-pastors{--lv-ink:#15382e;--lv-muted:#66736c;--lv-gold:#b3945e;position:relative;isolation:isolate;overflow:hidden;background:#f5f3ed;color:var(--lv-ink);padding:clamp(76px,9vw,140px) 24px clamp(76px,8vw,120px)}
+.lv-pastors *{box-sizing:border-box}
+.lv-pastors__inner{max-width:1240px;margin-inline:auto}
+.lv-pastors__heading{text-align:center;max-width:730px;margin:0 auto clamp(45px,6vw,82px)}
+.lv-pastors__eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:.19em;color:#89764e}
+.lv-pastors__eyebrow span{width:26px;height:1px;background:var(--lv-gold)}
+.lv-pastors__heading h2{margin:18px 0 17px;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(44px,5.5vw,77px);font-weight:400;letter-spacing:-.035em;line-height:1.07}
+.lv-pastors__heading h2 em{font-weight:400;color:#a58a57}
+.lv-pastors__heading>p{font-size:clamp(14px,1.35vw,16px);line-height:1.8;color:var(--lv-muted);max-width:500px;margin-inline:auto}
+.lv-pastors__composition{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.88fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,66px)}
+.lv-pastors__person{min-width:0;opacity:1;transition:opacity .85s ease,transform 1.15s cubic-bezier(.16,1,.3,1)}
+.lv-pastors__person--first{transform:translate3d(-40px,24px,0)}
+.lv-pastors__person--second{transform:translate3d(40px,24px,0)}
+.lv-pastors--visible .lv-pastors__person{opacity:1;transform:translate3d(0,0,0)}
+.lv-pastors__portrait{position:relative;overflow:hidden;aspect-ratio:3/4.05;background:#dcded7;border-radius:180px 180px 12px 12px;box-shadow:0 22px 50px -38px rgba(22,45,35,.42);clip-path:inset(0 0 0 0 round 180px 180px 12px 12px)}
+.lv-pastors__portrait:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 65%,rgba(10,29,22,.17))}
+.lv-pastors__portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover) and (pointer:fine){.lv-pastors__person:hover .lv-pastors__portrait img{transform:scale(1.035)}}
+.lv-pastors__photo-index{position:absolute;bottom:18px;left:20px;z-index:1;color:white;font-size:11px;letter-spacing:.12em;font-weight:600}
+.lv-pastors__identity{text-align:center;padding:23px 4px 0}
+.lv-pastors__identity h3{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(22px,2.2vw,30px);font-weight:400;line-height:1.2;margin:0 0 9px}
+.lv-pastors__identity p{font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#988057;margin:0}
+.lv-pastors__message{position:relative;text-align:center;opacity:1;transform:translateY(22px);transition:opacity .9s ease .35s,transform 1s cubic-bezier(.16,1,.3,1) .35s;padding:12px 0}
+.lv-pastors--visible .lv-pastors__message{opacity:1;transform:translateY(0)}
+.lv-pastors__message-label{font-size:10px;font-weight:700;letter-spacing:.16em;color:#99835d}
+.lv-pastors__quote-mark{display:block;font-family:Georgia,serif;color:#c0a779;font-size:75px;height:64px;line-height:1.2;margin-top:24px}
+.lv-pastors__message blockquote{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(21px,2.2vw,31px);line-height:1.42;letter-spacing:-.012em;margin:8px 0 25px;font-weight:400}
+.lv-pastors__message blockquote strong{font-weight:400;color:#a1844e;font-style:italic}
+.lv-pastors__message-rule{display:block;width:42px;height:1px;background:#bba477;margin:0 auto 20px}
+.lv-pastors__signature{font-size:12px;color:var(--lv-muted);letter-spacing:.04em}
+.lv-pastors__closing{display:flex;justify-content:center;align-items:center;gap:24px;margin:clamp(55px,7vw,95px) auto 0;max-width:890px;opacity:1;transition:opacity 1s ease .55s}
+.lv-pastors__closing p{font-size:13px;line-height:1.8;color:#65746b;text-align:center;max-width:590px;margin:0}
+.lv-pastors__closing strong{font-weight:600;color:var(--lv-ink)}
+.lv-pastors__closing-line{height:1px;min-width:32px;flex:1;background:#d8d5ca}
+@media(min-width:801px){.lv-pastors:not(.lv-pastors--visible) .lv-pastors__person,.lv-pastors:not(.lv-pastors--visible) .lv-pastors__message{opacity:0}}
+@media(max-width:1000px){.lv-pastors__composition{grid-template-columns:1fr 1fr;gap:32px;align-items:start}.lv-pastors__message{grid-column:1/-1;grid-row:2;max-width:640px;margin:0 auto}.lv-pastors__person--second{grid-column:2;grid-row:1}.lv-pastors__person--first{grid-column:1;grid-row:1}.lv-pastors__portrait{max-width:370px;margin-inline:auto}.lv-pastors__identity{max-width:370px;margin-inline:auto}}
+@media(max-width:600px){.lv-pastors{padding:75px 20px 80px}.lv-pastors__heading{margin-bottom:38px}.lv-pastors__heading h2{font-size:clamp(39px,10vw,54px)}.lv-pastors__composition{grid-template-columns:1fr 1fr;gap:14px}.lv-pastors__portrait{aspect-ratio:3/4.35;border-radius:110px 110px 9px 9px}.lv-pastors__identity{padding-top:16px}.lv-pastors__identity h3{font-size:clamp(17px,4.6vw,24px)}.lv-pastors__identity p{font-size:9px;letter-spacing:.09em}.lv-pastors__photo-index{bottom:10px;left:12px;font-size:9px}.lv-pastors__message{padding:32px 0 0}.lv-pastors__message blockquote{font-size:clamp(22px,6vw,28px)}.lv-pastors__closing{gap:10px;margin-top:52px}.lv-pastors__closing p{font-size:12px}.lv-pastors__closing-line{min-width:10px}}
+@media(prefers-reduced-motion:reduce){.lv-pastors__person,.lv-pastors__message,.lv-pastors__portrait img,.lv-pastors__closing{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+/* V3 — Conexión pastoral visible y separada del mensaje. */
+.lv-pastors__bond{width:min(100%,960px);margin:clamp(36px,5vw,68px) auto 0;text-align:center;position:relative}
+.lv-pastors__bond-track{display:flex;align-items:center;width:100%;gap:0;min-height:48px}
+.lv-pastors__bond-stroke{height:2px;flex:1;background:linear-gradient(90deg,#b3945e,#d3b579);transform:scaleX(0);transition:transform 1.15s cubic-bezier(.16,1,.3,1) .45s}
+.lv-pastors__bond-stroke--left{transform-origin:left center}
+.lv-pastors__bond-stroke--right{transform-origin:right center;background:linear-gradient(90deg,#d3b579,#b3945e)}
+.lv-pastors--visible .lv-pastors__bond-stroke{transform:scaleX(1)}
+.lv-pastors__bond-end{width:10px;height:10px;border:2px solid #b3945e;background:#f5f3ed;border-radius:50%;flex:none;opacity:0;transition:opacity .45s ease .3s}
+.lv-pastors--visible .lv-pastors__bond-end{opacity:1}
+.lv-pastors__bond-heart{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #c6ad7f;border-radius:50%;background:#f5f3ed;color:#a98950;font-size:20px;line-height:1;box-shadow:0 0 0 7px rgba(179,148,94,.08);opacity:0;transform:scale(.65);transition:opacity .6s ease 1.55s,transform .75s cubic-bezier(.16,1,.3,1) 1.55s}
+.lv-pastors--visible .lv-pastors__bond-heart{opacity:1;transform:scale(1)}
+.lv-pastors__bond-label{margin:17px 0 0;color:#93794d;font-size:11px;font-weight:700;letter-spacing:.18em;opacity:0;transform:translateY(9px);transition:opacity .65s ease 1.85s,transform .65s ease 1.85s}
+.lv-pastors--visible .lv-pastors__bond-label{opacity:1;transform:none}
+.lv-pastors__closing{margin-top:26px}
+@media(max-width:600px){.lv-pastors__bond{margin-top:34px}.lv-pastors__bond-heart{width:40px;height:40px;font-size:17px}.lv-pastors__bond-label{font-size:9px;letter-spacing:.11em}.lv-pastors__bond-track{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.lv-pastors__bond-stroke{transform:scaleX(1)!important;transition:none!important}.lv-pastors__bond-heart,.lv-pastors__bond-end,.lv-pastors__bond-label{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* V4 — Unidad viva: dos luces viajan hacia un mismo centro.
+   La conexión se revela una vez; el flujo continúa con una pausa natural. */
+.lv-pastors__bond-stroke{position:relative;isolation:isolate;overflow:visible;background:#c7b58e;height:1px}
+.lv-pastors__bond-stroke--left{background:linear-gradient(90deg,#d5c8aa,#ae8e55)}
+.lv-pastors__bond-stroke--right{background:linear-gradient(90deg,#ae8e55,#d5c8aa)}
+.lv-pastors__bond-flow{position:absolute;top:50%;height:3px;width:clamp(34px,8vw,94px);border-radius:100px;pointer-events:none;opacity:0;filter:drop-shadow(0 0 5px rgba(177,132,51,.45));background:linear-gradient(90deg,transparent,rgba(217,177,100,.4),#a47d39,#e9d6aa,transparent)}
+/* Ambos destellos avanzan desde los extremos hasta el corazón. */
+.lv-pastors__bond-flow--left{left:0;transform:translate(0,-50%)}
+.lv-pastors__bond-flow--right{right:0;transform:translate(0,-50%) scaleX(-1)}
+.lv-pastors--visible .lv-pastors__bond-flow--left{animation:lv-bond-flow-left 4.6s cubic-bezier(.55,.08,.48,.95) 2.25s infinite}
+.lv-pastors--visible .lv-pastors__bond-flow--right{animation:lv-bond-flow-right 4.6s cubic-bezier(.55,.08,.48,.95) 2.25s infinite}
+@keyframes lv-bond-flow-left{
+  0%,9%{left:0;transform:translate(0,-50%);opacity:0}
+  16%{opacity:1}
+  54%{left:100%;transform:translate(-100%,-50%);opacity:1}
+  61%,100%{left:100%;transform:translate(-100%,-50%);opacity:0}
+}
+@keyframes lv-bond-flow-right{
+  0%,9%{right:0;transform:translate(0,-50%) scaleX(-1);opacity:0}
+  16%{opacity:1}
+  54%{right:100%;transform:translate(100%,-50%) scaleX(-1);opacity:1}
+  61%,100%{right:100%;transform:translate(100%,-50%) scaleX(-1);opacity:0}
+}
+.lv-pastors__bond-heart{position:relative;isolation:isolate;overflow:visible}
+.lv-pastors__bond-heart-symbol{position:relative;z-index:2;display:block;transform-origin:center}
+.lv-pastors__bond-heart-halo{position:absolute;inset:-5px;border:1px solid rgba(179,148,94,.5);border-radius:50%;opacity:0;pointer-events:none}
+.lv-pastors--visible .lv-pastors__bond-heart-symbol{animation:lv-bond-heartbeat 4.6s ease-in-out 2.25s infinite}
+.lv-pastors--visible .lv-pastors__bond-heart-halo{animation:lv-bond-halo 4.6s ease-out 2.25s infinite}
+@keyframes lv-bond-heartbeat{
+  0%,51%,65%,100%{transform:scale(1)}
+  56%{transform:scale(1.17)}
+  60%{transform:scale(1.04)}
+}
+@keyframes lv-bond-halo{
+  0%,51%,100%{opacity:0;transform:scale(.88)}
+  55%{opacity:.55;transform:scale(1)}
+  69%{opacity:0;transform:scale(1.55)}
+}
+@media(max-width:600px){
+  .lv-pastors__bond-flow{width:clamp(18px,8vw,42px);height:2px;filter:none}
+  .lv-pastors__bond-heart-halo{inset:-3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lv-pastors__bond-flow,.lv-pastors__bond-heart-symbol,.lv-pastors__bond-heart-halo{animation:none!important}
+  .lv-pastors__bond-flow,.lv-pastors__bond-heart-halo{opacity:0!important}
+}

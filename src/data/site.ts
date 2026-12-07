@@ -1,3 +1,4 @@
+
 export const SITE = {
   name: 'La Vid Verdadera',
   fullName: 'Iglesia Cristiana Cuadrangular La Vid Verdadera',
@@ -9,16 +10,18 @@ export const SITE = {
     text: 'Yo soy la vid; ustedes son las ramas. El que permanece en mí, como yo en él, ese lleva mucho fruto.',
     ref: 'Juan 15:5 — RVR60',
   },
-  location: {
-    address: 'Buritaca, Magdalena',
-    city: 'Santa Marta, Colombia',
-    mapsUrl: 'https://maps.google.com/?q=Buritaca,Magdalena,Colombia',
-    embedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15681.00000000001!2d-73.98!3d11.23!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef4f8b8b8b8b8b8%3A0x0!2sBuritaca%2C+Magdalena!5e0!3m2!1ses!2sco!4v1234567890',
-  },
+  
+location: {
+  address: 'Buritaca, Magdalena',
+  city: 'Santa Marta, Colombia',
+  mapsUrl: 'https://maps.app.goo.gl/hpAKgjn89SdiwmxN7',
+  embedUrl:
+    'https://www.google.com/maps?q=11.250444,-73.768901&z=17&output=embed',
+},
+
   contact: {
     email: 'info@lavidverdadera.com',
-    whatsapp: null as string | null,
+    whatsapp: '573145109891' as string | null,
     facebook: 'https://facebook.com',
     instagram: 'https://instagram.com',
     youtube: null as string | null,
@@ -49,7 +52,6 @@ export const STATS = [
   { value: '+15',  label: 'Años sirviendo' },
   { value: '1',    label: 'Misión' },
 ]
-
 
 export const NAV_LINKS = [
   { href: '/',              homeAnchor: '#inicio',      label: 'Inicio' },

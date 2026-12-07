@@ -1,230 +1,224 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
-import { NAV_LINKS, SITE } from '@/data/site'
-import { cn } from '@/lib/utils'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { NAV_LINKS } from '@/data/site'
+import './navbar-liquid-glass.css'
+
+// Galería ya no existe. La filtramos aquí sin alterar site.ts.
+const LINKS = NAV_LINKS.filter(link => link.label.toLowerCase() !== 'galería' && link.homeAnchor !== '#galeria')
+
+type LinkItem = (typeof LINKS)[number]
+type Capsule = { left: number; top: number; width: number; height: number; ready: boolean }
+const EMPTY_CAPSULE: Capsule = { left: 0, top: 0, width: 0, height: 0, ready: false }
+
+function useCapsule(activeKey: string, enabled = true) {
+  const container = useRef<HTMLElement | null>(null)
+  const items = useRef<Map<string, HTMLElement>>(new Map())
+  const [capsule, setCapsule] = useState<Capsule>(EMPTY_CAPSULE)
+
+  const setItem = useCallback((key: string, node: HTMLElement | null) => {
+    if (node) items.current.set(key, node)
+    else items.current.delete(key)
+  }, [])
+
+  const measure = useCallback(() => {
+    if (!enabled || !container.current) return
+    const item = items.current.get(activeKey)
+    if (!item) {
+      setCapsule(previous => ({ ...previous, ready: false }))
+      return
+    }
+    const parentRect = container.current.getBoundingClientRect()
+    const rect = item.getBoundingClientRect()
+    setCapsule({
+      left: rect.left - parentRect.left,
+      top: rect.top - parentRect.top,
+      width: rect.width,
+      height: rect.height,
+      ready: true,
+    })
+  }, [activeKey, enabled])
+
+  useLayoutEffect(() => {
+    measure()
+    if (!enabled) return
+    const observer = new ResizeObserver(measure)
+    if (container.current) observer.observe(container.current)
+    items.current.forEach(node => observer.observe(node))
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [measure, enabled])
+
+  return { container, setItem, capsule }
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled]         = useState(false)
-  const [open, setOpen]                 = useState(false)
-  const [activeAnchor, setActiveAnchor] = useState('#inicio')
   const pathname = usePathname()
-  const isHome   = pathname === '/'
+  const isHome = pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [activeAnchor, setActiveAnchor] = useState('#inicio')
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const selectionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    let frame = 0
+    const update = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 100)
+        frame = 0
+      })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', update)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [])
 
   useEffect(() => {
     if (!isHome) return
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach(e => { if (e.isIntersecting) setActiveAnchor(`#${e.target.id}`) }),
-      { rootMargin: '-40% 0px -55% 0px' }
-    )
-    document.querySelectorAll('section[id]').forEach(s => obs.observe(s))
-    return () => obs.disconnect()
+    const ids = LINKS.map(link => link.homeAnchor.slice(1))
+    let frame = 0
+    const detect = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const viewportTarget = Math.min(190, window.innerHeight * 0.34)
+        let current = '#inicio'
+        for (const id of ids) {
+          const element = document.getElementById(id)
+          if (element && element.getBoundingClientRect().top <= viewportTarget) current = `#${id}`
+        }
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 32) {
+          const contact = document.getElementById('contacto')
+          if (contact) current = '#contacto'
+        }
+        setActiveAnchor(current)
+      })
+    }
+    detect()
+    window.addEventListener('scroll', detect, { passive: true })
+    window.addEventListener('resize', detect)
+    return () => {
+      window.removeEventListener('scroll', detect)
+      window.removeEventListener('resize', detect)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [isHome])
 
+  useEffect(() => { setOpen(false); setSelectedKey(null) }, [pathname])
+
+  useEffect(() => () => { if (selectionTimer.current) clearTimeout(selectionTimer.current) }, [])
+
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
-  const isActive = (link: typeof NAV_LINKS[0]) => {
-    if (!isHome) return pathname === link.href
-    return activeAnchor === link.homeAnchor
+  const hrefOf = (link: LinkItem) => isHome ? link.homeAnchor : link.href
+  const isActive = (link: LinkItem) => isHome
+    ? activeAnchor === link.homeAnchor
+    : link.href === pathname
+  const activeKey = selectedKey ?? (LINKS.find(isActive)?.homeAnchor ?? '#inicio')
+  const desktop = useCapsule(activeKey)
+  const mobile = useCapsule(activeKey, open)
+
+  const onNavigate = (link: LinkItem) => {
+    setSelectedKey(link.homeAnchor)
+    setOpen(false)
+    if (isHome && link.homeAnchor === '#inicio') window.scrollTo({ top: 0, behavior: 'smooth' })
+    // La cápsula responde inmediatamente; el seguimiento de scroll toma el control después.
+    if (selectionTimer.current) clearTimeout(selectionTimer.current)
+    selectionTimer.current = setTimeout(() => setSelectedKey(null), 1100)
   }
 
-  const resolveHref = (link: typeof NAV_LINKS[0]) => {
-    if (isHome) return link.homeAnchor
-    return link.href
-  }
+  const renderLinks = (mobileView: boolean) => LINKS.map((link, index) => {
+    const active = activeKey === link.homeAnchor
+    return (
+      <a
+        key={link.homeAnchor}
+        ref={node => (mobileView ? mobile.setItem : desktop.setItem)(link.homeAnchor, node)}
+        href={hrefOf(link)}
+        onClick={() => onNavigate(link)}
+        aria-current={active ? 'page' : undefined}
+        className={`lv-nav-link ${mobileView ? 'lv-nav-link--mobile' : ''} ${active ? 'is-active' : ''}`}
+      >
+        <span>{link.label}</span>
+        {mobileView && <span className="lv-nav-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+      </a>
+    )
+  })
 
   return (
-    <header
-      className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-500',
-        scrolled ? 'py-2' : 'py-0'
-      )}
-    >
-      <div className={cn(
-        'mx-auto transition-all duration-500',
-        scrolled ? 'max-w-5xl px-4' : 'max-w-7xl px-6'
-      )}>
-        <div className={cn(
-          'flex items-center justify-between h-16 transition-all duration-500',
-          scrolled
-            ? 'bg-white/90 backdrop-blur-xl border border-black/[0.06] rounded-2xl px-5 shadow-[0_4px_24px_rgba(0,0,0,0.07)]'
-            : 'bg-transparent px-0'
-        )}>
-
-          {/* ── Logo ── */}
-          <a href="/" className="flex items-center gap-3 group flex-shrink-0">
-            <img
-              src="/images/logo.png"
-              alt="Iglesia La Vid Verdadera"
-              className="transition-all duration-300 group-hover:scale-105"
-              style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
-            />
-            <div>
-              <p className={cn(
-                'text-[10px] font-medium tracking-widest uppercase leading-none mb-0.5 transition-colors duration-300 hidden sm:block',
-                scrolled ? 'text-gray-400' : 'text-white/50'
-              )}>
-                Iglesia Cuadrangular
-              </p>
-              <p
-                className={cn(
-                  'font-bold leading-none transition-colors duration-300',
-                  'text-[13px] sm:text-[15px]',
-                  scrolled ? 'text-[#0A0A0F]' : 'text-white'
-                )}
-                style={{ fontFamily: 'var(--font-manrope)' }}
-              >
-                 La Vid Verdadera
-              </p>
-            </div>
+    <>
+      <header className={`lv-navbar ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+        <div className="lv-navbar-glass">
+          <a href="/" className="lv-navbar-brand" aria-label="La Vid Verdadera, ir al inicio" onClick={() => setOpen(false)}>
+            <img src="/images/logo.png" alt="" width="48" height="48" />
+            <span className="lv-navbar-brand-copy">
+              <strong>La Vid Verdadera</strong>
+            </span>
           </a>
 
-          {/* ── Desktop links ── */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map(link => {
-              const active = isActive(link)
-              const href   = resolveHref(link)
-              return (
-                <a
-                  key={link.href}
-                  href={href}
-                  className={cn(
-                    'relative px-4 py-2 rounded-xl text-[13px] font-medium transition-all duration-200',
-                    active
-                      ? scrolled
-                        ? 'text-[#CC2229] bg-[#CC2229]/5'
-                        : 'text-white bg-white/10'
-                      : scrolled
-                        ? 'text-gray-500 hover:text-gray-900 hover:bg-black/[0.04]'
-                        : 'text-white/70 hover:text-white hover:bg-white/10'
-                  )}
-                  style={{ fontFamily: 'var(--font-manrope)' }}
-                >
-                  {link.label}
-                  {active && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-4 rounded-full bg-[#CC2229]"/>
-                  )}
-                </a>
-              )
-            })}
+          <nav ref={desktop.container} className="lv-nav-desktop" aria-label="Navegación principal">
+            <span
+              aria-hidden="true"
+              className={`lv-nav-capsule ${desktop.capsule.ready ? 'is-ready' : ''}`}
+              style={{ width: desktop.capsule.width, height: desktop.capsule.height, transform: `translate3d(${desktop.capsule.left}px, ${desktop.capsule.top}px, 0)` }}
+            />
+            {renderLinks(false)}
           </nav>
 
-          {/* ── CTA ── */}
-          <div className="hidden lg:block">
-            <a
-              href={isHome ? '#contacto' : '/#contacto'}
-              className={cn(
-                'text-[13px] font-semibold px-5 py-2.5 rounded-xl transition-all duration-200',
-                scrolled
-                  ? 'bg-[#CC2229] text-white hover:bg-[#b01e24] shadow-sm'
-                  : 'bg-white text-[#0A0A0F] hover:bg-white/90'
-              )}
-              style={{ fontFamily: 'var(--font-manrope)' }}
-            >
-              Visítanos →
-            </a>
-          </div>
+          <a className="lv-navbar-visit" href={isHome ? '#horarios' : '/#horarios'} onClick={() => setOpen(false)}>
+            Visítanos <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
 
-          {/* ── Mobile toggle ── */}
           <button
-            onClick={() => setOpen(!open)}
-            className={cn(
-              'lg:hidden w-10 h-10 rounded-xl flex items-center justify-center transition-colors',
-              scrolled
-                ? 'text-gray-700 hover:bg-black/[0.04]'
-                : 'text-white hover:bg-white/10'
-            )}
-            aria-label="Menú"
+            className="lv-navbar-toggle"
+            type="button"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={open}
+            aria-controls="lv-mobile-panel"
+            onClick={() => setOpen(value => !value)}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* ── Mobile drawer ── */}
-      <div className={cn(
-        'lg:hidden fixed inset-0 z-40 transition-all duration-300',
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-      )}>
-        <div
-          className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-        />
-        <div className={cn(
-          'absolute top-0 right-0 h-full w-72 bg-white shadow-2xl transition-transform duration-300 flex flex-col',
-          open ? 'translate-x-0' : 'translate-x-full'
-        )}>
-          {/* Drawer header */}
-          <div className="flex items-center justify-between p-5 border-b border-black/[0.06]">
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/images/logo.png"
-                alt="La Vid Verdadera"
-                style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
-              />
-              <span className="font-bold text-sm text-[#0A0A0F]" style={{ fontFamily: 'var(--font-manrope)' }}>
-                La Vid Verdadera
-              </span>
-            </div>
-            <button
-              onClick={() => setOpen(false)}
-              className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-black/[0.04]"
-            >
-              <X size={18} />
-            </button>
-          </div>
-
-          {/* Drawer links */}
-          <nav className="p-4 space-y-1 flex-1">
-            {NAV_LINKS.map(link => {
-              const active = isActive(link)
-              const href   = resolveHref(link)
-              return (
-                <a
-                  key={link.href}
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    'flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-colors',
-                    active
-                      ? 'bg-[#CC2229]/6 text-[#CC2229]'
-                      : 'text-gray-700 hover:bg-black/[0.04] hover:text-[#CC2229]'
-                  )}
-                  style={{ fontFamily: 'var(--font-manrope)' }}
-                >
-                  {active && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#CC2229] mr-3 flex-shrink-0" />
-                  )}
-                  {link.label}
-                </a>
-              )
-            })}
+      <div className={`lv-mobile-layer ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={!open}>
+        <button type="button" className="lv-mobile-backdrop" aria-label="Cerrar menú" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} />
+        <div id="lv-mobile-panel" className="lv-mobile-panel" role="dialog" aria-modal={open ? 'true' : undefined} aria-label="Menú de navegación">
+          <p className="lv-mobile-caption">Explora nuestra iglesia</p>
+          <nav ref={mobile.container} className="lv-nav-mobile" aria-label="Navegación móvil">
+            <span
+              aria-hidden="true"
+              className={`lv-nav-capsule lv-nav-capsule--mobile ${mobile.capsule.ready ? 'is-ready' : ''}`}
+              style={{ width: mobile.capsule.width, height: mobile.capsule.height, transform: `translate3d(${mobile.capsule.left}px, ${mobile.capsule.top}px, 0)` }}
+            />
+            {renderLinks(true)}
           </nav>
-
-          {/* Drawer CTA */}
-          <div className="px-4 pb-6">
-            <a
-              href={isHome ? '#contacto' : '/#contacto'}
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-center w-full bg-[#CC2229] text-white font-semibold text-sm py-3.5 rounded-xl hover:bg-[#b01e24] transition-colors"
-              style={{ fontFamily: 'var(--font-manrope)' }}
-            >
-              Visítanos →
-            </a>
-          </div>
+          <a href={isHome ? '#horarios' : '/#horarios'} className="lv-mobile-visit" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
+            Visítanos <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <p className="lv-mobile-signoff">Un lugar para crecer en la fe.</p>
         </div>
       </div>
-    </header>
+    </>
   )
 }

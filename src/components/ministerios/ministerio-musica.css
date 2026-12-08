@@ -1,0 +1,42 @@
+
+.mm-section{background:#f0eee5;color:#183d31;scroll-margin-top:100px;overflow:hidden;border-top:1px solid #dedacd}
+.mm-wrap{max-width:1500px;margin:auto;padding:clamp(76px,9vw,140px) clamp(22px,6vw,90px)}
+.mm-kicker{display:flex;align-items:center;gap:12px;color:#9a8053;letter-spacing:.18em;font-size:10px;font-weight:750;margin-bottom:26px}
+.mm-heading-row{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:end;margin-bottom:46px}
+.mm-heading-row h2{font:400 clamp(54px,6.8vw,108px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.06em;margin:0}
+.mm-heading-row h2 em{display:block;color:#a68b5a;font-weight:400}
+.mm-header-side{padding-bottom:6px}
+.mm-tagline{display:block;color:#a58a59;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700;margin-bottom:18px}
+.mm-header-side p{color:#65756a;font-size:16px;line-height:1.85;max-width:470px;margin:0}
+.mm-visual{position:relative;aspect-ratio:2.4/1;min-height:320px;border-radius:9px;overflow:hidden;clip-path:inset(0 0 100% 0 round 9px);transition:clip-path 1.25s cubic-bezier(.16,1,.3,1)}
+.mm-entered .mm-visual{clip-path:inset(0 0 0 0 round 9px)}
+.mm-image{object-fit:cover;object-position:center 42%;transform:scale(1.09);transition:transform 2s cubic-bezier(.16,1,.3,1)}
+.mm-entered .mm-image{transform:scale(1)}
+.mm-visual-overlay{position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,31,23,.55))}
+.mm-photo-caption{position:absolute;bottom:26px;left:30px;right:30px;display:flex;justify-content:space-between;gap:15px;color:#fff;letter-spacing:.16em;font-size:10px;font-weight:750}
+.mm-details{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(45px,8vw,140px);padding-top:65px}
+.mm-left,.mm-right,.mm-header{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .95s cubic-bezier(.16,1,.3,1)}
+.mm-entered .mm-header{opacity:1;transform:none}
+.mm-entered .mm-left{opacity:1;transform:none;transition-delay:.25s}
+.mm-entered .mm-right{opacity:1;transform:none;transition-delay:.4s}
+.mm-label{font-size:10px;font-weight:750;letter-spacing:.18em;color:#a58a59}
+.mm-left h3{font:400 clamp(36px,4vw,60px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:22px 0 32px}
+.mm-left h3 em{color:#a58a59;font-weight:400}
+.mm-facts{display:flex;flex-direction:column;gap:16px;color:#5e7166;font-size:13px}
+.mm-facts span{display:flex;align-items:center;gap:12px}
+.mm-facts svg{color:#aa8b54}
+.mm-cta{display:inline-flex;align-items:center;gap:35px;background:#1a4635;color:#fff;border-radius:40px;padding:17px 23px;margin-top:35px;font-size:13px;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
+.mm-cta:hover{background:#2c614b;transform:translateY(-3px)}
+.mm-activity-heading{display:flex;justify-content:space-between;color:#a58a59;font-size:10px;font-weight:750;letter-spacing:.16em;padding-bottom:20px}
+.mm-item{border-top:1px solid #d6d6ca}.mm-item:last-child{border-bottom:1px solid #d6d6ca}
+.mm-trigger{border:0;background:transparent;color:#1a4635;display:flex;align-items:center;gap:20px;width:100%;text-align:left;padding:23px 0;cursor:pointer}
+.mm-trigger strong{font-size:clamp(15px,1.3vw,19px);font-weight:600;flex:1}
+.mm-num{color:#aa8b54;font-size:11px;font-weight:750}
+.mm-chevron{transition:transform .3s}.mm-item-open .mm-chevron{transform:rotate(180deg)}
+.mm-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}
+.mm-item-open .mm-panel{grid-template-rows:1fr}.mm-panel>div{overflow:hidden}
+.mm-panel p{margin:0;padding:0 30px 22px;color:#65756a;font-size:14px;line-height:1.75}
+.mm-trigger:focus-visible,.mm-cta:focus-visible{outline:2px solid #a58a59;outline-offset:4px}
+@media(max-width:900px){.mm-heading-row{grid-template-columns:1fr;gap:22px}.mm-details{grid-template-columns:1fr;gap:60px}.mm-visual{aspect-ratio:1.6/1}}
+@media(max-width:560px){.mm-wrap{padding:75px 22px}.mm-heading-row h2{font-size:clamp(49px,13vw,70px)}.mm-visual{aspect-ratio:4/4.5;min-height:0}.mm-photo-caption{font-size:8px;left:16px;right:16px;bottom:18px}.mm-photo-caption span:last-child{display:none}.mm-details{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){.mm-visual{clip-path:none;transition:none}.mm-image{transform:none;transition:none}.mm-header,.mm-left,.mm-right{opacity:1;transform:none;transition:none}.mm-panel,.mm-chevron,.mm-cta{transition:none}}

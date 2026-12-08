@@ -28,7 +28,6 @@ export default function Historia() {
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
-  const [parallax, setParallax] = useState(0)
   const [activeItems, setActiveItems] = useState<number[]>([])
   const reduced = useReducedMotion()
 
@@ -61,11 +60,6 @@ export default function Historia() {
       const total = Math.max(rect.height, 1)
       const next = Math.max(0, Math.min(1, (viewportMarker - rect.top) / total))
       setProgress(current => Math.abs(current - next) > 0.001 ? next : current)
-      const section = sectionRef.current
-      if (!section) return
-      const sectionRect = section.getBoundingClientRect()
-      const movement = Math.max(-1, Math.min(1, (window.innerHeight / 2 - sectionRect.top - sectionRect.height / 2) / Math.max(sectionRect.height, 1)))
-      setParallax(current => Math.abs(current - movement) > 0.005 ? movement : current)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
     update()
@@ -78,10 +72,12 @@ export default function Historia() {
     }
   }, [reduced])
 
+  // Una sola vid visual: cinco etapas de crecimiento sobre el mismo encuadre.
+  // Las transiciones son reversibles y siguen el avance del scroll.
+  const growth = reduced ? 1 : progress
   return (
     <section ref={sectionRef} id="historia" className="history" aria-labelledby="history-title">
       <div className="history__ambient" aria-hidden="true" />
-      {/* Vid fotorrealista exclusiva de esta sección. Imagen transparente. */}
       <div className="history__botanical history__botanical--top" aria-hidden="true">
         <img src="/images/vid-historia.webp" alt="" width="1168" height="1346" decoding="async" />
       </div>
@@ -93,10 +89,20 @@ export default function Historia() {
           <p>Una historia de fe, obediencia y fidelidad de Dios a lo largo de los años.</p>
         </header>
 
-        <div className="history__timeline" ref={trackRef} style={{ '--history-progress': progress, '--history-parallax': `${parallax * 18}px` } as React.CSSProperties}>
-          <div className="history__track" aria-hidden="true">
-            <div className="history__track-fill" />
-            <div className="history__track-glow" />
+        <div className="history__timeline" ref={trackRef} style={{ '--history-progress': progress } as React.CSSProperties}>
+          {/* Una sola fotografía, sin duplicados ni fondos repetidos. */}
+          <div className="history__vine-rail" aria-hidden="true">
+            <div className="history__vine-growth"
+              style={{ '--vine-reveal': `${(growth * 100).toFixed(3)}%` } as React.CSSProperties}>
+              <img
+                className="history__vine-single"
+                src="/images/historia/vid-cronologia.webp"
+                alt=""
+                decoding="async"
+                width="724"
+                height="2172"
+              />
+            </div>
           </div>
           {EVENTS.map((event, index) => {
             const visible = reduced || activeItems.includes(index)

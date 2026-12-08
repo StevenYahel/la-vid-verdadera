@@ -11,8 +11,8 @@ const VALUES = [
   { number: '03', title: 'Servimos a nuestra comunidad', description: 'Llevamos esperanza y servicio a nuestra ciudad y más allá.' },
 ]
 
-// Cuando recibas la foto, guárdala en public/images/congregacion-la-vid.jpg y activa esta opción.
-const HAS_CONGREGATION_PHOTO = false
+
+const HAS_CONGREGATION_PHOTO = true
 const CONGREGATION_PHOTO = '/images/congregacion-la-vid.jpg'
 
 export default function About() {
@@ -24,7 +24,7 @@ export default function About() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const targets = Array.from(section.querySelectorAll<HTMLElement>('[data-about-reveal]'))
-    // Se activa la preparación solo después de que el navegador tenga disponible el observador.
+   
     // Los elementos que ya están en pantalla se muestran inmediatamente.
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

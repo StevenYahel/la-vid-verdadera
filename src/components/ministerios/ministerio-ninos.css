@@ -1,0 +1,38 @@
+.mn-section{--mn-forest:#173e31;--mn-gold:#ad8c52;background:#f5f2e9;color:var(--mn-forest);scroll-margin-top:110px;border-bottom:1px solid #ddd8ca;overflow:hidden}
+.mn-shell{max-width:1440px;margin:auto;padding:clamp(76px,9vw,144px) clamp(24px,6vw,90px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(45px,6vw,105px)}
+.mn-media,.mn-content{min-width:0;opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.mn-media{transform:translateX(-36px)}.mn-content{transform:translateX(36px);transition-delay:.12s}
+.mn-visible .mn-media,.mn-visible .mn-content{opacity:1;transform:none}
+.mn-photo{position:relative;aspect-ratio:4/4.5;overflow:hidden;border-radius:160px 160px 12px 12px;background:#d8d4c8}
+.mn-photo-image{object-fit:cover;object-position:center;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.mn-photo:hover .mn-photo-image{transform:scale(1.035)}
+.mn-photo::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,24,19,.53));pointer-events:none}
+.mn-photo-label{position:absolute;bottom:24px;left:24px;right:24px;z-index:1;color:#fff;font-size:10px;font-weight:700;letter-spacing:.18em}
+.mn-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.mn-meta span{display:inline-flex;align-items:center;gap:7px;border:1px solid #dfd9c9;border-radius:30px;padding:9px 12px;color:#59695d;font-size:11px;font-weight:600}
+.mn-meta svg{color:var(--mn-gold)}
+.mn-photo-foot{display:flex;justify-content:space-between;gap:12px;margin-top:17px;font-size:9px;font-weight:700;letter-spacing:.15em;color:#9b977f}
+.mn-eyebrow{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:.2em;font-weight:750;color:#9b8355}
+.mn-rule{height:1px;width:32px;background:var(--mn-gold)}
+.mn-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,5.2vw,84px);font-weight:500;letter-spacing:-.055em;line-height:1.04;margin:26px 0 14px}
+.mn-title span{display:block;font-style:italic;color:#a48650}
+.mn-tagline{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:#9b8355;font-weight:700;margin:0 0 24px}
+.mn-description{font-size:clamp(15px,1.2vw,17px);line-height:1.85;color:#647168;margin:0 0 38px;max-width:610px}
+.mn-activities-head{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:750;letter-spacing:.15em;color:#9b8355;padding-bottom:13px}
+.mn-accordion{border-top:1px solid #d9d7cb;border-bottom:1px solid #d9d7cb}
+.mn-activity+.mn-activity{border-top:1px solid #d9d7cb}
+.mn-activity-trigger{appearance:none;background:none;border:0;width:100%;padding:20px 2px;display:flex;align-items:center;gap:20px;text-align:left;cursor:pointer;color:var(--mn-forest)}
+.mn-activity-number{font-size:11px;color:#a48650;font-weight:700;letter-spacing:.08em}
+.mn-activity-name{font-size:15px;font-weight:650;flex:1}
+.mn-activity-chevron{transition:transform .35s ease}
+.mn-activity-open .mn-activity-chevron{transform:rotate(180deg)}
+.mn-activity-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.mn-activity-open .mn-activity-panel{grid-template-rows:1fr}
+.mn-activity-panel>div{overflow:hidden}
+.mn-activity-panel p{margin:0;padding:0 32px 20px;color:#647168;font-size:14px;line-height:1.75}
+.mn-cta{margin-top:34px;display:inline-flex;align-items:center;gap:28px;padding:16px 23px;background:var(--mn-forest);color:#fff;text-decoration:none;border-radius:40px;font-size:13px;font-weight:700;transition:background .25s,transform .25s}
+.mn-cta:hover{background:#285b47;transform:translateY(-3px)}
+.mn-cta:focus-visible,.mn-activity-trigger:focus-visible{outline:2px solid #a48650;outline-offset:4px}
+@media(max-width:900px){.mn-shell{grid-template-columns:1fr;gap:42px}.mn-photo{aspect-ratio:5/4;border-radius:100px 100px 12px 12px}.mn-content{transform:translateY(20px)}}
+@media(max-width:560px){.mn-shell{padding:72px 22px}.mn-photo{aspect-ratio:4/4.5;border-radius:90px 90px 10px 10px}.mn-photo-foot{font-size:8px}.mn-title{font-size:clamp(44px,12vw,64px)}.mn-meta span{font-size:10px}.mn-activity-trigger{padding:19px 0}}
+@media(prefers-reduced-motion:reduce){.mn-media,.mn-content{opacity:1;transform:none;transition:none}.mn-photo-image,.mn-activity-panel,.mn-activity-chevron,.mn-cta{transition:none}}
